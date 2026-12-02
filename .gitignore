@@ -1,0 +1,24 @@
+# secrets (only .env.example, the names list, is committed)
+.env
+.env.*
+!.env.example
+
+# environments / caches
+.pixi/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# big files: come from Hugging Face / Kaggle, never git
+data/
+checkpoints/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+wandb/
+
+.DS_Store
+.vscode/
+.idea/
