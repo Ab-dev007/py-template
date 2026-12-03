@@ -12,6 +12,8 @@
 - Run: `uv run python -m project.main`. Needs API keys? List the NAMES in `.env.example`, then `with-keys uv run python -m project.main` (`with-keys --check` to verify).
 
 ## Rules
+- **Commits are Abhi's**: author Abhishek Kumar <abhiwork8020@gmail.com>. No `Co-Authored-By`, no "Generated with
+  Claude Code", no AI mention in commits, PRs, code comments or docs.
 - Abhi designs; you write code; explain every choice simply so he understands each line.
 - Code lives in `src/project/`; notebooks only for exploring. Settings in `configs/`, not hard-coded.
 - Every number in the README comes from `results/` (a measured run), never typed by hand.
