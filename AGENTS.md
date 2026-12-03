@@ -4,10 +4,12 @@
 (One line, filled in when the project starts.) Part of Abhi's HFT + AI plan; lives in `abhi-hq/projects/<track>/`.
 
 ## Commands
-- Environment: **Pixi only** (`pixi add <pkg>`, `pixi add --pypi <pkg>`); never bare pip.
-- `pixi run test` (CPU) · `pixi run test-gpu` (Kaggle) · `pixi run lint` · `pixi run fmt`
-- `pixi run bench` → `results/bench.csv` · `pixi run eval` → `results/eval.csv`
-- Needs API keys? List the NAMES in `.env.example`, then run `with-keys pixi run <task>`. `with-keys --check` to verify.
+- Environment: **uv only**. `uv sync` once; add a library with `uv add <pkg>`; never bare pip, never system Python.
+  Check you're in THIS project's env: `uv run python -c "import sys; print(sys.executable)"` → must be inside `./.venv/`.
+- Test: `uv run pytest` (CPU) · `uv run pytest -m gpu` (Kaggle)
+- Lint: `uv run ruff check . && uv run ruff format --check .` · Format: `uv run ruff format . && uv run ruff check --fix .`
+- Bench: `uv run python bench/run.py --out results/bench.csv` · Eval: `uv run python evals/run.py --out results/eval.csv`
+- Run: `uv run python -m project.main`. Needs API keys? List the NAMES in `.env.example`, then `with-keys uv run python -m project.main` (`with-keys --check` to verify).
 
 ## Rules
 - Abhi designs; you write code; explain every choice simply so he understands each line.

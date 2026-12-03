@@ -1,4 +1,7 @@
-"""Entry point: `pixi run main`, or with API keys: `with-keys pixi run main`."""
+"""Entry point: `uv run python -m project.main`.
+
+With API keys: `with-keys uv run python -m project.main`.
+"""
 
 import os
 from pathlib import Path

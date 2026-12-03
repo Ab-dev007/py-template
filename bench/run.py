@@ -1,6 +1,6 @@
 """Speed measurement. README numbers come from here (results/*.csv), never typed by hand.
 
-pixi run bench   → results/bench.csv
+uv run python bench/run.py --out results/bench.csv   → results/bench.csv
 """
 
 import argparse

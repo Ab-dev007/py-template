@@ -1,6 +1,7 @@
 """Quality measurement (how GOOD, not how fast). Agents and models live or die on this.
 
-Each case: an input + a check. pixi run eval → results/eval.csv + pass rate.
+Each case: an input + a check.
+Run: uv run python evals/run.py --out results/eval.csv  → results/eval.csv + pass rate.
 """
 
 import argparse

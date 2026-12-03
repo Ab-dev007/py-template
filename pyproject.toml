@@ -1,8 +1,29 @@
-# Tool settings only (Pixi manages the environment).
+[project]
+name = "project"                     # rename when you start a new repo (and the folder src/project/)
+version = "0.1.0"
+description = "One line: what it is"
+requires-python = "==3.12.*"
+dependencies = [
+    "pyyaml",
+    # add the project's libraries with:  uv add numpy
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]             # installed by `uv sync`, not shipped with the project
+
+[build-system]                       # makes src/project an installable package, so `import project` just works
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/project"]
+
+[tool.uv]
+python-preference = "only-managed"   # only uv's own Pythons, never macOS's or Homebrew's
+
 [tool.pytest.ini_options]
-pythonpath = ["src"]
 testpaths = ["tests"]
-markers = ["gpu: needs a GPU (run on Kaggle with: pixi run test-gpu)"]
+markers = ["gpu: needs a GPU (run on Kaggle with: uv run pytest -m gpu)"]
 addopts = "-m 'not gpu'"
 
 [tool.ruff]

@@ -9,6 +9,6 @@ def test_add():
 
 @pytest.mark.gpu
 def test_gpu_example():
-    """GPU-only example: skipped by `pixi run test`; on Kaggle run `pixi run test-gpu`."""
+    """GPU-only example: skipped by `uv run pytest`; on Kaggle run `uv run pytest -m gpu`."""
     torch = pytest.importorskip("torch")
     assert torch.cuda.is_available()
